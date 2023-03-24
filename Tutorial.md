@@ -14,7 +14,7 @@ uint8_t start(void) {
     char* helloworld = "Hello, World!";
     gpu_blank(FRONT_BUFFER, 0);
     gpu_print_text(FRONT_BUFFER, 1, 1, 1, 0, helloworld);
-    return EXIT_FREEZEFRAME
+    return EXIT_FREEZEFRAME;
 }
 ```
 
@@ -26,11 +26,9 @@ Finally, by returning the freeze frame exit code, we leave our program but keep 
 
 ## Understanding graphics specifications
 
-Understanding graphics specifications
-
 MES image buffers are formatted in a very specific way to enable fast rendering on the GPU, who otherwise couldn't keep up with the demanding 60 FPS VGA standard. Not only to they have a bit depth of 3 (which means 8 simultaneous colors on screen), but are also grouped in 3-byte-chunks and scrambled among one another inside those chunks. This means the size of an image buffer is always divisible by three.
 
-Especially of you're new to game development on MES, we recommend using additional headers like mesgraphics.h, which abstract the complex graphics specification to a higher level and provide functions for manipulating images easier. Take a look at the GPU Header documentation to learn about the exact specifications.
+Especially of you're new to game development on MES, we recommend using additional headers like [mesgraphics.h](), which abstract the complex graphics specification to a higher level and provide functions for manipulating images easier. Take a look at the [GPU Header documentation]() to learn about the exact specifications.
 
 Because a depth of three bits drastically limits your inner artist, you can change the palette from the default one (black, white, red, green, blue, yellow, magenta, cyan), to any 9-bit color you want.
 
@@ -53,6 +51,8 @@ uint8_t start(void) {
 The buffer is 39 bytes big because 100 pixels at 3 bits per pixel make 300 bits, which would be 37,5 bytes, rounded up to the next multiple of three.
 
 ## Timing the game loop
+
+
 
 ## Reading controller input
 
