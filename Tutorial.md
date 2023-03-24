@@ -52,7 +52,29 @@ The buffer is 39 bytes big because 100 pixels at 3 bits per pixel make 300 bits,
 
 ## Timing the game loop
 
+Right now, we can only display a single frozen frame. To continuously update our game, we'll need a loop. Inside the loop, we first update all game logic, then render it. Unless an exit code is returned at some point, this application will run forever.
 
+```c
+#include <gpu.h>
+#include <timer.h>
+
+uint8_t start(void) {
+    uint8_t* square = malloc(39);
+    memset(square, 0xFF, 39);
+    while (1) {
+        // todo: update
+        gpu_blank(BACK_BUFFER, 0);
+        gpu_send_buf(BACK_BUFFER, 10, 10, 50, 50, square);
+        gpu_swap_buf();
+        timer_block_ms(33);
+    }
+}
+```
+This should look exactly like the last example, but it is the base for every game. To prevent the cpu from running like crazy and flooding the gpu with calls, we simply wait a certain amount of time at the end of every loop. This is done using the [`timer_block_ms()`]() function provided by the [`timer.h`]() header. Waiting 33 milliseconds between updates results in about 30 FPS (1s / 0.033s ≈ 30Hz). This approach to timing is naive though, because the longer the game logic update takes, the lower your FPS will drop (e.g. lag will occur).
+
+If you aim to create a somewhat big or competitive game, make sure to check out the [timer documentation]() for multiple ways to accurately time your game loop.
+
+Another thing you might have noticed: The [`FRONT_BUFFER`]()s turned into [`BACK_BUFFER`]()s and another GPU call was added. Since we are continuously updating the screen now, drawing directly to the front buffer (the one on screen) could result in artifacts. Fortunately, inside the GPU's RAM there is another buffer, the back buffer, which you can write to while the front buffer is being displayed, without any issues. Once your done, simply swap the buffers with [`gpu_swap_buf()`]() and what was the back buffer turns into the front buffer and gets shown on screen. 
 
 ## Reading controller input
 
