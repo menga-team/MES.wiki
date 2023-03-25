@@ -8,13 +8,14 @@ Because uploading your game to a real console while debugging is really time con
 In terms of "Time to hello world", MES ranks quite high, considering it needs to render the characters and not simply send them through a data stream. This is what a "Hello World" program for MES looks like:
 
 ```c
+#include <mes.h>
 #include <gpu.h>
 
 uint8_t start(void) {
     char* helloworld = "Hello, World!";
     gpu_blank(FRONT_BUFFER, 0);
     gpu_print_text(FRONT_BUFFER, 1, 1, 1, 0, helloworld);
-    return EXIT_FREEZEFRAME;
+    return CODE_FREEZEFRAME;
 }
 ```
 
@@ -22,7 +23,7 @@ Since we will be drawing something on the screen, first include the GPU header. 
 
 Inside the function we first declare our hello world string as a `char*`. The following two functions are provided by the GPU header and will clear the screen (with the color black, which is 0 in the standard palette), then render our text onto it at the location (1, 1), with foreground color 1 (white) and background color 0. All of this is applied to the `FRONT_BUFFER`, which is the buffer the user sees on screen.
 
-Finally, by returning the freeze frame exit code, we leave our program but keep the last frame on screen.
+Finally, by returning the freeze frame exit code, we leave our program but keep the last frame on screen. Among other things, the exit codes are defined inside [mes.h](), therefore it was included too.
 
 ## Understanding graphics specifications
 
@@ -37,6 +38,7 @@ To keep it simple, lets limit ourselves to black and cyan. Since they have the i
 This is what a 10x10 cyan rectangle at (50, 50) on a black screen looks like:
 
 ```c
+#include <mes.h>
 #include <gpu.h>
 
 uint8_t start(void) {
@@ -44,7 +46,7 @@ uint8_t start(void) {
     memset(square, 0xFF, 39);
     gpu_blank(FRONT_BUFFER, 0);
     gpu_send_buf(FRONT_BUFFER, 10, 10, 50, 50, square);
-    return EXIT_FREEZEFRAME;
+    return CODE_FREEZEFRAME;
 }
 ```
 
@@ -55,6 +57,7 @@ The buffer is 39 bytes big because 100 pixels at 3 bits per pixel make 300 bits,
 Right now, we can only display a single frozen frame. To continuously update our game, we'll need a loop. Inside the loop, we first update all game logic, then render it. Unless an exit code is returned at some point, this application will run forever.
 
 ```c
+#include <mes.h>
 #include <gpu.h>
 #include <timer.h>
 
@@ -77,6 +80,8 @@ If you aim to create a somewhat big or competitive game, make sure to check out 
 Another thing you might have noticed: The [`FRONT_BUFFER`]()s turned into [`BACK_BUFFER`]()s and another GPU call was added. Since we are continuously updating the screen now, drawing directly to the front buffer (the one on screen) could result in artifacts. Fortunately, inside the GPU's RAM there is another buffer, the back buffer, which you can write to while the front buffer is being displayed, without any issues. Once your done, simply swap the buffers with [`gpu_swap_buf()`]() and what was the back buffer turns into the front buffer and gets shown on screen. 
 
 ## Reading controller input
+
+Lets control our cube with the controller's D-pad. There is  
 
 ## Partitioning SD cards
 
