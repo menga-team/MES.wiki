@@ -126,3 +126,5 @@ Calls gpu_wait_for_ready() <frames> times.
 * void
 
 Wait until last gpu operation is concluded.
+
+<hr>
