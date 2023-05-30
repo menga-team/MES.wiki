@@ -12,4 +12,9 @@ SD cards serve as game cartridges, where each cartridge holds one game. After in
 
 * [Quick tutorial on how to create games for MES](Tutorial)
 
-* [In-depth documentation](Documentation)
+* In-depth documentation:
+  * [gpu.h](gpu.h)
+  * [input.h](input.h)
+  * [timer.h](timer.h)
+  * [rng.h](rng.h)
+  * [data.h](data.h)
