@@ -77,7 +77,7 @@ Like gpu_send_buf() but pixels of color <alpha> are excluded from rendering.
 * Buffer buffer
 * uint8_t blank_with
 
-Sets every bit in the video buffer to <blank_with>, subsequently only color 0 or color 7 are possible
+Sets every bit in the video buffer to \<blank_with\>, subsequently only color 0 or color 7 are possible
 
 <hr>
 
@@ -93,7 +93,7 @@ Resets the GPU.
 
 * const uint16_t *palette
 
-Sets data at <palette> as new palette, where every color equals one uint16_t as gpio port configuration.
+Sets data at \<palette\> as new palette, where every color equals one uint16_t as gpio port configuration.
 
 <hr>
 
